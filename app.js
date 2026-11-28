@@ -13,29 +13,7 @@ function applySectionFlag(selector, enabled) {
     else element.remove();
   });
 }
-applySectionFlag('[data-board-section], [data-board-nav]', siteConfig.showBoard === true);
 applySectionFlag('[data-fl-disclosure], [data-fl-disclosure-nav]', siteConfig.showFLDisclosure === true);
-
-// A future donation link requires both an explicit switch and an HTTPS URL.
-// The Donate information page and its primary navigation remain available.
-const donateUrl = typeof siteConfig.donateUrl === 'string' ? siteConfig.donateUrl.trim() : '';
-let donateEnabled = false;
-try {
-  donateEnabled = siteConfig.showDonate === true && new URL(donateUrl).protocol === 'https:';
-} catch {
-  // Empty or malformed configuration keeps the payment scaffold inactive.
-}
-document.querySelectorAll('[data-donate-cta]').forEach((link) => {
-  if (!donateEnabled) {
-    link.remove();
-    return;
-  }
-  link.setAttribute('href', donateUrl);
-  link.hidden = false;
-});
-if (donateEnabled) {
-  document.querySelectorAll('[data-donate-unavailable]').forEach((message) => message.remove());
-}
 
 const banner = document.querySelector('[data-staging-banner]');
 const dismissButton = document.querySelector('[data-dismiss-banner]');
@@ -136,7 +114,7 @@ if (eventFilters.length) {
         group.hidden = selected !== 'all' && group.dataset.eventGroup !== selected;
       });
       eventFilters.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
-      document.getElementById('events-status').textContent = selected === 'all' ? 'Showing upcoming event review slots and historical references.' : `Showing ${selected} event listings and review slots.`;
+      document.getElementById('events-status').textContent = selected === 'all' ? 'Showing upcoming and past events.' : `Showing ${selected} events.`;
     });
   });
 }
