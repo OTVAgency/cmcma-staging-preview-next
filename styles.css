@@ -112,7 +112,8 @@ button.btn::after { content: '→'; }
 /* Every client-dependent block carries both a visible tag and a readable label.
    These markers remain in print and never depend on JavaScript. */
 .needs-info { background: var(--highlight); color: var(--highlight-ink); border: 2px dashed #665600; padding: 13px 15px; margin-bottom: 20px; font-size: 1rem; overflow-wrap: anywhere; }
-.needs-info .info-label { display: block; font: 700 .7rem/1.5 Arial, Helvetica, sans-serif; text-transform: uppercase; letter-spacing: .07em; margin-bottom: 5px; }
+.needs-info .info-label { display: block; font: 700 .7rem/1.5 Arial, Helvetica, sans-serif; letter-spacing: .07em; margin-bottom: 5px; }
+.grid + .needs-info, .card + .needs-info { margin-top: var(--layout-gap); }
 .needs-info .placeholder-tag { display: block; font-size: .8rem; line-height: 1.5; font-weight: 700; margin-bottom: 7px; }
 .needs-info p:last-child, .needs-info ul:last-child, .needs-info ol:last-child { margin-bottom: 0; }
 .needs-info a { color: var(--highlight-ink); }
@@ -300,6 +301,7 @@ legend { font-weight: 700; margin-bottom: 12px; }
   padding-inline: .15em;
   overflow-wrap: anywhere;
 }
+.confirm-marker .info-label { font: 700 .75rem/1.5 Arial, Helvetica, sans-serif; }
 .headshot-placeholder {
   display: grid;
   place-items: center;
