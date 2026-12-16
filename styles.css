@@ -109,8 +109,7 @@ button:disabled { cursor: not-allowed; }
   opacity: 1;
   z-index: 1;
 }
-.hero-slideshow-viewport .hero-slideshow-slide > picture,
-.hero-slideshow-viewport .hero-slideshow-slide > .hero-slide-img {
+.hero-slideshow-viewport .hero-slideshow-slide > picture {
   position: absolute;
   inset: 0;
   display: block;
@@ -119,7 +118,16 @@ button:disabled { cursor: not-allowed; }
   max-width: none;
   margin: 0;
 }
-.hero-slideshow-viewport .hero-slide-img {
+.hero-slideshow-viewport .hero-slideshow-slide > .hero-slide-img {
+  position: absolute;
+  inset: 0;
+}
+.hero-slideshow-viewport img.hero-slide-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  margin: 0;
   object-fit: cover;
 }
 .hero-slide-img--group { object-position: 42% 38%; }
