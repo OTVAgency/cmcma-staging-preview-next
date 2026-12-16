@@ -7,6 +7,67 @@ document.documentElement.classList.add('js');
 // Sections start hidden in HTML so disabled JavaScript never exposes them.
 // Remove disabled sections and matching optional navigation links entirely.
 const siteConfig = window.SITE_CONFIG || {};
+
+function applyOrgConfig() {
+  const legalName = siteConfig.legalName;
+  const mission = siteConfig.missionStatement;
+  const email = siteConfig.contactEmail;
+  const year = siteConfig.copyrightYear || new Date().getFullYear();
+
+  if (legalName) {
+    document.querySelectorAll('[data-site-legal-name]').forEach((node) => {
+      node.textContent = legalName;
+    });
+    document.querySelectorAll('#info-legal-name p').forEach((node) => {
+      node.textContent = legalName;
+    });
+  }
+
+  if (mission) {
+    document.querySelectorAll('[data-site-mission]').forEach((node) => {
+      node.textContent = mission;
+    });
+    document.querySelectorAll('#info-mission p').forEach((node) => {
+      node.textContent = mission;
+    });
+  }
+
+  if (email) {
+    document.querySelectorAll('[data-site-contact-email]').forEach((node) => {
+      node.textContent = email;
+      if (node.tagName === 'A') node.setAttribute('href', `mailto:${email}`);
+    });
+    document.querySelectorAll('#info-public-contact a[href^="mailto:"]').forEach((node) => {
+      node.textContent = email;
+      node.setAttribute('href', `mailto:${email}`);
+    });
+    document.querySelectorAll('#info-contact-email a[href^="mailto:"]').forEach((node) => {
+      node.textContent = email;
+      node.setAttribute('href', `mailto:${email}`);
+    });
+    document.querySelectorAll('a[href^="mailto:comfortmeasures24@gmail.com"]').forEach((node) => {
+      node.textContent = email;
+      node.setAttribute('href', `mailto:${email}`);
+    });
+  }
+
+  const copyrightText = legalName ? `© ${year} ${legalName}` : '';
+  document.querySelectorAll('[data-site-copyright]').forEach((node) => {
+    node.textContent = copyrightText;
+  });
+  document.querySelectorAll('.footer-bottom').forEach((bottom) => {
+    let line = bottom.querySelector('[data-site-copyright]');
+    if (!line && copyrightText) {
+      line = document.createElement('p');
+      line.dataset.siteCopyright = '';
+      bottom.insertBefore(line, bottom.firstChild);
+    }
+    if (line && copyrightText) line.textContent = copyrightText;
+  });
+}
+
+applyOrgConfig();
+
 function applySectionFlag(selector, enabled) {
   document.querySelectorAll(selector).forEach((element) => {
     if (enabled) element.hidden = false;
