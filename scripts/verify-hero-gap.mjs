@@ -1,6 +1,6 @@
 import { chromium } from 'playwright';
 
-const BASE = 'https://otvagency.github.io/cmcma-staging-preview-next/';
+const BASE = 'https://otvagency.github.io/cmcma-staging-preview-next/index.html?cachebust=20251216-picture-fill';
 const widths = [1280, 1024, 390];
 
 const browser = await chromium.launch();
@@ -8,7 +8,7 @@ const page = await browser.newPage();
 
 for (const width of widths) {
   await page.setViewportSize({ width, height: 900 });
-  await page.goto(BASE, { waitUntil: 'networkidle' });
+  await page.goto(BASE, { waitUntil: 'networkidle', cache: 'no-cache' });
   const dots = page.locator('[data-slideshow-dot]');
   const count = await dots.count();
   const viewport = page.locator('.hero-slideshow-viewport');
