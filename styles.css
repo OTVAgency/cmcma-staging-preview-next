@@ -431,15 +431,23 @@ legend { font-weight: 700; margin-bottom: 12px; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 8px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
+  align-self: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
   text-decoration: none;
 }
-.social-icons a:hover { border-color: #62b1de; }
-.paper .social-icons a { border-color: #c9bfae; color: var(--navy); }
+.social-icons .icon-social {
+  display: block;
+  width: 26px;
+  height: 26px;
+}
+.social-icons a:hover { color: #62b1de; }
+.paper .social-icons a { color: var(--navy); }
+.paper .social-icons a:hover { color: var(--blue); }
 .visually-hidden {
   position: absolute;
   width: 1px;
