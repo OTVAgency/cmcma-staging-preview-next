@@ -95,7 +95,6 @@ button:disabled { cursor: not-allowed; }
   aspect-ratio: 4 / 3;
   overflow: hidden;
   background: #0b2c3d;
-  border-top: 3px solid var(--blue);
 }
 .hero-slideshow-slide {
   position: absolute;
