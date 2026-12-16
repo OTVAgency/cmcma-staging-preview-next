@@ -510,3 +510,15 @@ legend { font-weight: 700; margin-bottom: 12px; }
 #past .grid + h3, #past .grid + .needs-info { margin-top: 28px; }
 #upcoming .grid + p { margin-top: 24px; }
 #volunteer .form-panel, #nominate .form-panel, #partner .form-panel { margin-top: 24px; }
+.link-page { display: grid; justify-items: center; padding: var(--space-7) 0 var(--space-8); }
+.link-card { width: min(100%, 28rem); text-align: center; }
+.link-card img { width: 96px; height: 96px; margin: 0 auto var(--space-4); border-radius: 50%; }
+.link-card h1 { font-size: var(--text-3xl); }
+.link-card .lede { color: var(--muted); }
+.link-group { margin: var(--space-6) 0 var(--space-3); text-align: left; text-transform: uppercase; letter-spacing: .14em; font-size: var(--text-xs); font-weight: 700; color: var(--muted); }
+.link-stack { display: grid; gap: var(--space-3); }
+.link-stack a { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 52px; padding: var(--space-3) var(--space-4); border: 1px solid var(--line); background: transparent; color: var(--paper); text-decoration: none; font-weight: 700; text-align: left; }
+.link-stack a small { display: block; font-weight: 400; font-size: var(--text-xs); letter-spacing: 0; color: var(--muted); }
+.link-stack a:hover, .link-stack a:focus-visible { background: var(--paper); color: var(--navy); border-color: var(--paper); }
+.link-stack a:hover small, .link-stack a:focus-visible small { color: var(--ink-soft); }
+.link-stack a::after { content: '↗'; flex-shrink: 0; }
