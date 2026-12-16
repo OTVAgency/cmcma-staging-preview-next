@@ -183,23 +183,33 @@ if (eventFilters.length) {
 document.querySelectorAll('[data-slideshow]').forEach((root) => {
   const slides = [...root.querySelectorAll('[data-slide]')];
   if (!slides.length) return;
-  const prev = root.querySelector('[data-slideshow-prev]');
-  const next = root.querySelector('[data-slideshow-next]');
-  const pause = root.querySelector('[data-slideshow-pause]');
+  const dots = [...root.querySelectorAll('[data-slideshow-dot]')];
+  const captionEl = root.querySelector('[data-slideshow-caption]');
   const status = root.querySelector('[data-slideshow-status]');
-  let index = slides.findIndex((slide) => !slide.hidden);
-  if (index < 0) index = 0;
-  let timer = null;
-  let paused = false;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let index = 0;
+  let timer = null;
+  let hoverPaused = false;
+
+  function captionFromSlide(slide) {
+    const inner = slide.querySelector('figcaption');
+    return inner ? inner.innerHTML : '';
+  }
 
   function show(i) {
     index = (i + slides.length) % slides.length;
     slides.forEach((slide, n) => {
       const active = n === index;
-      slide.hidden = !active;
       slide.classList.toggle('is-active', active);
+      slide.setAttribute('aria-hidden', String(!active));
+      if (reducedMotion) slide.hidden = !active;
     });
+    dots.forEach((dot, n) => {
+      const active = n === index;
+      dot.classList.toggle('is-active', active);
+      dot.setAttribute('aria-selected', String(active));
+    });
+    if (captionEl) captionEl.innerHTML = captionFromSlide(slides[index]);
     if (status) status.textContent = `Slide ${index + 1} of ${slides.length}`;
   }
 
@@ -210,30 +220,35 @@ document.querySelectorAll('[data-slideshow]').forEach((root) => {
 
   function startTimer() {
     stopTimer();
-    if (paused || reducedMotion || slides.length < 2) return;
-    timer = window.setInterval(() => show(index + 1), 6000);
+    if (hoverPaused || reducedMotion || slides.length < 2) return;
+    timer = window.setInterval(() => show(index + 1), 5500);
   }
 
-  prev?.addEventListener('click', () => {
-    show(index - 1);
-    startTimer();
-  });
-  next?.addEventListener('click', () => {
-    show(index + 1);
-    startTimer();
-  });
-  pause?.addEventListener('click', () => {
-    paused = !paused;
-    pause.setAttribute('aria-pressed', String(paused));
-    pause.textContent = paused ? 'Play' : 'Pause';
-    if (paused) stopTimer();
-    else startTimer();
+  dots.forEach((dot, n) => {
+    dot.addEventListener('click', () => {
+      show(n);
+      startTimer();
+    });
   });
 
-  show(index);
-  if (reducedMotion) {
-    pause?.setAttribute('hidden', '');
-  } else {
+  root.addEventListener('mouseenter', () => {
+    hoverPaused = true;
+    stopTimer();
+  });
+  root.addEventListener('mouseleave', () => {
+    hoverPaused = false;
     startTimer();
-  }
+  });
+  root.addEventListener('focusin', () => {
+    hoverPaused = true;
+    stopTimer();
+  });
+  root.addEventListener('focusout', (event) => {
+    if (event.relatedTarget && root.contains(event.relatedTarget)) return;
+    hoverPaused = false;
+    startTimer();
+  });
+
+  show(0);
+  startTimer();
 });
