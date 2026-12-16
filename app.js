@@ -23,11 +23,22 @@ function applyOrgConfig() {
     });
   }
 
+  const heroIntro = siteConfig.heroIntro;
+  if (heroIntro) {
+    document.querySelectorAll('[data-hero-intro]').forEach((node) => {
+      node.textContent = heroIntro;
+    });
+  }
+
+  const publicMission = siteConfig.publicMissionSummary;
+  if (publicMission) {
+    document.querySelectorAll('[data-public-mission]').forEach((node) => {
+      node.textContent = publicMission;
+    });
+  }
+
   if (mission) {
     document.querySelectorAll('[data-site-mission]').forEach((node) => {
-      node.textContent = mission;
-    });
-    document.querySelectorAll('#info-mission p').forEach((node) => {
       node.textContent = mission;
     });
   }
@@ -186,10 +197,16 @@ document.querySelectorAll('[data-slideshow]').forEach((root) => {
   const dots = [...root.querySelectorAll('[data-slideshow-dot]')];
   const captionEl = root.querySelector('[data-slideshow-caption]');
   const status = root.querySelector('[data-slideshow-status]');
+  const prev = root.querySelector('[data-slideshow-prev]');
+  const next = root.querySelector('[data-slideshow-next]');
+  const pauseBtn = root.querySelector('[data-slideshow-pause]');
+  const intervalMs = Number(root.dataset.slideshowInterval) || 5000;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let index = 0;
   let timer = null;
   let hoverPaused = false;
+  let userPaused = false;
+  let touchStartX = null;
 
   function captionFromSlide(slide) {
     const inner = slide.querySelector('figcaption');
@@ -220,8 +237,19 @@ document.querySelectorAll('[data-slideshow]').forEach((root) => {
 
   function startTimer() {
     stopTimer();
-    if (hoverPaused || reducedMotion || slides.length < 2) return;
-    timer = window.setInterval(() => show(index + 1), 5500);
+    if (hoverPaused || userPaused || reducedMotion || slides.length < 2) return;
+    timer = window.setInterval(() => show(index + 1), intervalMs);
+  }
+
+  function setPaused(paused) {
+    userPaused = paused;
+    if (pauseBtn) {
+      pauseBtn.setAttribute('aria-pressed', String(paused));
+      pauseBtn.textContent = paused ? 'Play' : 'Pause';
+      pauseBtn.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
+    }
+    if (paused) stopTimer();
+    else startTimer();
   }
 
   dots.forEach((dot, n) => {
@@ -229,6 +257,35 @@ document.querySelectorAll('[data-slideshow]').forEach((root) => {
       show(n);
       startTimer();
     });
+  });
+  prev?.addEventListener('click', () => {
+    show(index - 1);
+    startTimer();
+  });
+  next?.addEventListener('click', () => {
+    show(index + 1);
+    startTimer();
+  });
+  pauseBtn?.addEventListener('click', () => setPaused(!userPaused));
+
+  root.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      show(index - 1);
+      startTimer();
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      show(index + 1);
+      startTimer();
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      show(0);
+      startTimer();
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      show(slides.length - 1);
+      startTimer();
+    }
   });
 
   root.addEventListener('mouseenter', () => {
@@ -249,6 +306,30 @@ document.querySelectorAll('[data-slideshow]').forEach((root) => {
     startTimer();
   });
 
+  root.addEventListener(
+    'touchstart',
+    (event) => {
+      touchStartX = event.changedTouches[0]?.screenX ?? null;
+    },
+    { passive: true }
+  );
+  root.addEventListener(
+    'touchend',
+    (event) => {
+      const endX = event.changedTouches[0]?.screenX;
+      if (touchStartX == null || endX == null) return;
+      const delta = endX - touchStartX;
+      if (Math.abs(delta) < 40) return;
+      show(delta < 0 ? index + 1 : index - 1);
+      startTimer();
+      touchStartX = null;
+    },
+    { passive: true }
+  );
+
+  if (reducedMotion) pauseBtn?.setAttribute('hidden', '');
+
+  root.setAttribute('tabindex', '0');
   show(0);
   startTimer();
 });

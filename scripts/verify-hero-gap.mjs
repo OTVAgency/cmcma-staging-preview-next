@@ -1,6 +1,8 @@
 import { chromium } from 'playwright';
 
-const BASE = 'https://otvagency.github.io/cmcma-staging-preview-next/index.html?cachebust=20251216-picture-fill';
+const BASE =
+  process.env.HERO_QA_URL ||
+  'http://127.0.0.1:8765/index.html';
 const widths = [1280, 1024, 390];
 
 const browser = await chromium.launch();
