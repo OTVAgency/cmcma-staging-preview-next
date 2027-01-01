@@ -17,7 +17,7 @@ FOOTER_NEWSLETTER_FORM = '''<form action="inquiry.php" aria-label="Newsletter si
 <input name="form_kind" type="hidden" value="newsletter"/>
 <input name="return_url" type="hidden" value=""/>
 <p class="form-preview-note" hidden="">Preview only: this form sends once the site is live. You can email <a href="mailto:info@cmcma.org">info@cmcma.org</a>.</p>
-<div aria-hidden="true" class="field field-honeypot"><label for="footer-newsletter-website">Website</label><input autocomplete="off" id="footer-newsletter-website" name="website" tabindex="-1" type="text"/></div>
+<div class="honeypot-field" aria-hidden="true"><input autocomplete="off" id="footer-newsletter-website" name="website" tabindex="-1" type="text"/></div>
 <div class="field"><label for="footer-newsletter-name">Name</label><input autocomplete="name" id="footer-newsletter-name" maxlength="100" name="name" required="" type="text"/></div>
 <div class="field"><label for="footer-newsletter-email">Email</label><input autocomplete="email" id="footer-newsletter-email" maxlength="254" name="email" required="" type="email"/></div>
 <label class="checkbox" for="footer-newsletter-consent"><input id="footer-newsletter-consent" name="consent" required="" type="checkbox" value="yes"/> I agree to receive email updates from CMCMA and understand I can unsubscribe at any time.</label>
@@ -32,7 +32,7 @@ CONTACT_FORM = '''<form action="inquiry.php" aria-label="Contact inquiry" class=
 <input name="form_kind" type="hidden" value="contact"/>
 <input name="return_url" type="hidden" value="contact.html"/>
 <p class="form-preview-note" hidden="">Preview only: this form sends once the site is live. You can email <a href="mailto:info@cmcma.org">info@cmcma.org</a>.</p>
-<div aria-hidden="true" class="field field-honeypot"><label for="contact-website">Website</label><input autocomplete="off" id="contact-website" name="website" tabindex="-1" type="text"/></div>
+<div class="honeypot-field" aria-hidden="true"><input autocomplete="off" id="contact-website" name="website" tabindex="-1" type="text"/></div>
 <div class="field"><label for="contact-name">Name</label><input autocomplete="name" id="contact-name" maxlength="100" name="name" required="" type="text"/></div>
 <div class="field"><label for="contact-email">Email</label><input autocomplete="email" id="contact-email" maxlength="254" name="email" required="" type="email"/></div>
 <div class="field"><label for="contact-type">Inquiry type</label><select id="contact-type" name="inquiry_type"><option>Guest / Media</option><option>Partner</option><option>Event</option><option>Volunteer</option><option selected="">Other</option></select></div>
@@ -48,7 +48,7 @@ INVOLVED_FORM = '''<form action="inquiry.php" aria-label="Volunteer or partner i
 <input name="form_kind" type="hidden" value="involved"/>
 <input name="return_url" type="hidden" value="get-involved.html"/>
 <p class="form-preview-note" hidden="">Preview only: this form sends once the site is live. You can email <a href="mailto:info@cmcma.org">info@cmcma.org</a>.</p>
-<div aria-hidden="true" class="field field-honeypot"><label for="signup-website">Website</label><input autocomplete="off" id="signup-website" name="website" tabindex="-1" type="text"/></div>
+<div class="honeypot-field" aria-hidden="true"><input autocomplete="off" id="signup-website" name="website" tabindex="-1" type="text"/></div>
 <div class="field"><label for="signup-name">Name</label><input autocomplete="name" id="signup-name" maxlength="100" name="name" required="" type="text"/></div>
 <div class="field"><label for="signup-email">Email</label><input autocomplete="email" id="signup-email" maxlength="254" name="email" required="" type="email"/></div>
 <div class="field"><label for="signup-phone">Phone <span class="muted">(optional)</span></label><input autocomplete="tel" id="signup-phone" maxlength="30" name="phone" type="tel"/></div>
@@ -65,7 +65,7 @@ HOME_NEWSLETTER_FORM = '''<form action="inquiry.php" aria-label="Newsletter sign
 <input name="form_kind" type="hidden" value="newsletter"/>
 <input name="return_url" type="hidden" value="index.html"/>
 <p class="form-preview-note" hidden="">Preview only: this form sends once the site is live. You can email <a href="mailto:info@cmcma.org">info@cmcma.org</a>.</p>
-<div aria-hidden="true" class="field field-honeypot"><label for="home-newsletter-website">Website</label><input autocomplete="off" id="home-newsletter-website" name="website" tabindex="-1" type="text"/></div>
+<div class="honeypot-field" aria-hidden="true"><input autocomplete="off" id="home-newsletter-website" name="website" tabindex="-1" type="text"/></div>
 <div class="field"><label for="home-newsletter-name">Name</label><input autocomplete="name" id="home-newsletter-name" maxlength="100" name="name" required="" type="text"/></div>
 <div class="field"><label for="home-newsletter-email">Email</label><input autocomplete="email" id="home-newsletter-email" maxlength="254" name="email" required="" type="email"/></div>
 <label class="checkbox" for="home-newsletter-consent"><input id="home-newsletter-consent" name="consent" required="" type="checkbox" value="yes"/> I agree to receive email updates from CMCMA and understand I can unsubscribe at any time.</label>
@@ -80,7 +80,7 @@ PAGE_NEWSLETTER_FORM = '''<form action="inquiry.php" aria-label="Newsletter sign
 <input name="form_kind" type="hidden" value="newsletter"/>
 <input name="return_url" type="hidden" value="newsletter.html"/>
 <p class="form-preview-note" hidden="">Preview only: this form sends once the site is live. You can email <a href="mailto:info@cmcma.org">info@cmcma.org</a>.</p>
-<div aria-hidden="true" class="field field-honeypot"><label for="page-newsletter-website">Website</label><input autocomplete="off" id="page-newsletter-website" name="website" tabindex="-1" type="text"/></div>
+<div class="honeypot-field" aria-hidden="true"><input autocomplete="off" id="page-newsletter-website" name="website" tabindex="-1" type="text"/></div>
 <div class="field"><label for="page-newsletter-name">Name</label><input autocomplete="name" id="page-newsletter-name" maxlength="100" name="name" required="" type="text"/></div>
 <div class="field"><label for="page-newsletter-email">Email</label><input autocomplete="email" id="page-newsletter-email" maxlength="254" name="email" required="" type="email"/></div>
 <label class="checkbox" for="page-newsletter-consent"><input id="page-newsletter-consent" name="consent" required="" type="checkbox" value="yes"/> I agree to receive email updates from CMCMA and understand I can unsubscribe at any time.</label>

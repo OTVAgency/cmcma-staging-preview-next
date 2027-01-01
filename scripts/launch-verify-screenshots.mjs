@@ -7,7 +7,6 @@ import path from 'path';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'docs/screenshots');
 const LAUNCH_PORT = 8787;
-const STAGING_PORT = 8788;
 
 function startPhpServer(docroot, port) {
   return spawn(
@@ -23,7 +22,6 @@ async function shot(page, name, width) {
 }
 
 const launchServer = startPhpServer(path.join(ROOT, '_launch-dist'), LAUNCH_PORT);
-const stagingServer = startPhpServer(ROOT, STAGING_PORT);
 await new Promise((r) => setTimeout(r, 600));
 
 const browser = await chromium.launch({
@@ -38,22 +36,12 @@ try {
   await shot(launchPage, 'launch-verify-contact-1440.png', 1440);
   await shot(launchPage, 'launch-verify-contact-390.png', 390);
 
-  await launchPage.goto(`http://127.0.0.1:${LAUNCH_PORT}/get-involved.html`, { waitUntil: 'networkidle' });
-  await shot(launchPage, 'launch-verify-get-involved-1440.png', 1440);
-
-  const stagingContext = await browser.newContext({
-    baseURL: `http://127.0.0.1:${STAGING_PORT}`,
-  });
-  const stagingPage = await stagingContext.newPage();
-  await stagingPage.goto(`http://otvagency.github.io:${STAGING_PORT}/contact.html`, { waitUntil: 'networkidle' });
-  await shot(stagingPage, 'staging-verify-contact-preview-note-1440.png', 1440);
-  await shot(stagingPage, 'staging-verify-contact-preview-note-390.png', 390);
+  await launchPage.goto(`http://127.0.0.1:${LAUNCH_PORT}/newsletter.html`, { waitUntil: 'networkidle' });
+  await shot(launchPage, 'launch-verify-newsletter-390.png', 390);
 
   await launchContext.close();
-  await stagingContext.close();
 } finally {
   launchServer.kill('SIGTERM');
-  stagingServer.kill('SIGTERM');
   await browser.close();
 }
 
