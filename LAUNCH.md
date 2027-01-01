@@ -10,14 +10,20 @@ From the repo root:
 ./scripts/build-launch.sh
 ```
 
+Use `./scripts/build-launch.sh --allow-placeholders` only for a partial preview. Production cutover must pass without that flag.
+
 Output: `_launch-dist/` (gitignored; not published to GitHub Pages).
 
 The script:
 
-- Copies published HTML, assets, `inquiry.php`, and `config/`
-- Removes staging banners, draft banners, and form preview notes
-- Removes `noindex` meta tags
-- Replaces `robots.txt` with `Allow: /`
+- Copies root-level HTML, assets, `inquiry.php`, and `config/` (not `_docs-internal/`)
+- Runs `scripts/launch-postprocess.py` to strip staging-only copy (banner, draft banners, footer "Phase 1 staging preview" lines, Mailchimp review footer, LinkedIn pending, newsletter pending note, form preview notes)
+- Applies launch meta descriptions from `scripts/launch-meta-descriptions.json`
+- Sets legal "upon publication" dates to the build date
+- Drops `transparency.html` and removes its footer link from the dist
+- Removes `noindex` meta tags and replaces `robots.txt` with `Allow: /`
+- Sets `copyrightYear` to 2027 in the dist copy of `site-config.js`
+- Fails the build if `[CONFIRM]`, `[PLACEHOLDER]`, or yellow review boxes remain in dist HTML
 
 Upload the contents of `_launch-dist/` to the SiteGround document root for `cmcma.org`.
 

@@ -10,6 +10,6 @@ window.SITE_CONFIG = {
   heroIntro:
     'Connecting people with healthcare professionals, advocates and community leaders through meaningful conversations, educational programs and community events.',
   contactEmail: 'info@cmcma.org',
-  copyrightYear: 2026,
+  copyrightYear: 2027,
   personalLinkedInUrl: ''
 };
