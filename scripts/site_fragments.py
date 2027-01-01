@@ -21,7 +21,6 @@ NAV_LINKS = [
     ('events.html', 'Events'),
     ('get-involved.html', 'Get Involved'),
     ('contact.html', 'Contact'),
-    ('donate.html', 'Giving (coming soon)'),
 ]
 
 
