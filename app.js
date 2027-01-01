@@ -116,29 +116,79 @@ if (menuButton && menu) {
   });
 }
 
-// Preview forms accept sample input solely to demonstrate the on-page state.
-// Inputs deliberately have no name attribute or action destination. The static
-// fieldset is disabled until this handler is installed, preventing fallback sends.
-document.querySelectorAll('[data-preview-form]').forEach((form) => {
-  const fields = form.querySelector('[data-demo-fields]');
-  const confirmation = document.getElementById(form.dataset.confirmation);
-  if (!fields || !confirmation) return;
+function isGithubPagesPreview() {
+  const host = window.location.hostname || '';
+  return host.endsWith('github.io');
+}
 
-  form.addEventListener('submit', (event) => {
+function currentReturnUrl() {
+  const path = window.location.pathname || '';
+  const base = path.split('/').pop() || 'index.html';
+  const qs = new URLSearchParams(window.location.search);
+  qs.delete('thanks');
+  qs.delete('form_error');
+  const query = qs.toString();
+  return query ? `${base}?${query}` : base;
+}
+
+function showThanksFromQuery(form, confirmation) {
+  const qs = new URLSearchParams(window.location.search);
+  if (qs.get('thanks') !== '1' || !confirmation) return;
+  form.hidden = true;
+  confirmation.hidden = false;
+  confirmation.focus();
+}
+
+document.querySelectorAll('[data-cmcma-form]').forEach((form) => {
+  const confirmation = document.getElementById(form.dataset.confirmation);
+  const previewNote = form.querySelector('.form-preview-note');
+  const returnInput = form.querySelector('input[name="return_url"]');
+  if (returnInput && !returnInput.value) {
+    returnInput.value = currentReturnUrl();
+  }
+
+  if (isGithubPagesPreview()) {
+    if (previewNote) previewNote.hidden = false;
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+    });
+    return;
+  }
+
+  if (previewNote) previewNote.remove();
+  showThanksFromQuery(form, confirmation);
+
+  form.addEventListener('submit', async (event) => {
+    if (!form.reportValidity()) {
+      event.preventDefault();
+      return;
+    }
+    if (form.dataset.ajax !== 'true') return;
+
     event.preventDefault();
-    if (!form.reportValidity()) return;
-    form.reset();
-    form.hidden = true;
-    confirmation.hidden = false;
-    confirmation.focus();
+    const body = new FormData(form);
+    body.append('ajax', '1');
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body,
+        headers: { Accept: 'application/json' },
+      });
+      const data = await response.json();
+      if (!response.ok || !data.ok) {
+        window.alert(data.error || 'Something went wrong. Please try again or email info@cmcma.org.');
+        return;
+      }
+      form.reset();
+      if (confirmation) {
+        form.hidden = true;
+        confirmation.hidden = false;
+        confirmation.focus();
+      }
+    } catch {
+      window.alert('Something went wrong. Please try again or email info@cmcma.org.');
+    }
   });
-  const resetButton = confirmation.querySelector('[data-reset-preview]');
-  resetButton.addEventListener('click', () => {
-    confirmation.hidden = true;
-    form.hidden = false;
-    form.querySelector('input, select, textarea').focus();
-  });
-  fields.disabled = false;
 });
 
 // Filter the local content inventory; there are no remote searches or embeds.
