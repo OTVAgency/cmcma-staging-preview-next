@@ -8,6 +8,15 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'docs/screenshots');
 const LAUNCH_PORT = 8787;
 
+const PAGES = [
+  { file: 'index.html', slug: 'home' },
+  { file: 'about.html', slug: 'about' },
+  { file: 'regenerative-medicine-summit.html', slug: 'summit' },
+  { file: 'past-events.html', slug: 'past-events' },
+  { file: 'privacy.html', slug: 'privacy' },
+  { file: 'contact.html', slug: 'contact' },
+];
+
 function startPhpServer(docroot, port) {
   return spawn(
     'php',
@@ -24,25 +33,21 @@ async function shot(page, name, width) {
 const launchServer = startPhpServer(path.join(ROOT, '_launch-dist'), LAUNCH_PORT);
 await new Promise((r) => setTimeout(r, 600));
 
-const browser = await chromium.launch({
-  args: ['--host-resolver-rules=MAP otvagency.github.io 127.0.0.1'],
-});
+const browser = await chromium.launch();
 await mkdir(OUT, { recursive: true });
 
 try {
-  const launchContext = await browser.newContext();
-  const launchPage = await launchContext.newPage();
-  await launchPage.goto(`http://127.0.0.1:${LAUNCH_PORT}/contact.html`, { waitUntil: 'networkidle' });
-  await shot(launchPage, 'launch-verify-contact-1440.png', 1440);
-  await shot(launchPage, 'launch-verify-contact-390.png', 390);
-
-  await launchPage.goto(`http://127.0.0.1:${LAUNCH_PORT}/newsletter.html`, { waitUntil: 'networkidle' });
-  await shot(launchPage, 'launch-verify-newsletter-390.png', 390);
-
-  await launchContext.close();
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  for (const { file, slug } of PAGES) {
+    await page.goto(`http://127.0.0.1:${LAUNCH_PORT}/${file}`, { waitUntil: 'networkidle' });
+    await shot(page, `launch-${slug}-1440.png`, 1440);
+    await shot(page, `launch-${slug}-390.png`, 390);
+  }
+  await ctx.close();
 } finally {
   launchServer.kill('SIGTERM');
   await browser.close();
 }
 
-console.log('Screenshots saved under docs/screenshots/launch-verify-* and staging-verify-*');
+console.log(`Screenshots saved under ${OUT}/launch-*.png`);
